@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-133121-0100-CommonBigradingOfIsomorphicStandardGradedAlgebras",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "32c044833906c8f15f597ba4167ec656c27f2cdbd91cc845700185117856e559",
+      "source": {
+        "revision": "8bcdb76c99f4f42c526f5a8446ceba58e763e187",
+        "path": "README.md",
+        "sha256": "6f63dd11ea8f6d05434ff9f3fa720449268595f0e08bdaf371021069010aafdb",
+        "authors": [
+          "Darius Dramburg"
+        ],
+        "locator": "§6, Question 6.6, printed p. 11 (PDF p. 11).",
+        "prior_credit": "Darius Dramburg posed Question 6.6. His Theorem 1.2 gives a diagonal bigrading in the semiconnected case. Dramburg learned Example 6.7 from Isac Hedén. The example uses affine surfaces from Adrien Dubouloz’s Affine surfaces with isomorphic affine-plane cylinders (2019), cited as [3], and gives incompatible gradings when local finiteness and semiconnectedness are dropped."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $k$ be a field, and let $A=\\bigoplus_{i\\in\\mathbb{Z}}A_i$ and $B=\\bigoplus_{j\\in\\mathbb{Z}}B_j$ be locally finite, standard graded, unital $k$-algebras. Suppose their underlying $k$-algebras are isomorphic. Does there exist a $k$-algebra isomorphism $\\psi\\colon A\\to B$ such that the subspaces $C_{i,j}=\\psi(A_i)\\cap B_j$ give a common $\\mathbb{Z}^2$-grading of $B$? That is, must there be such a $\\psi$ for which both equalities hold?\n\n$$\n\\psi(A_i)=\\bigoplus_{j\\in\\mathbb{Z}} C_{i,j}\\quad (i\\in\\mathbb{Z}),\n\\qquad\nB_j=\\bigoplus_{i\\in\\mathbb{Z}} C_{i,j}\\quad (j\\in\\mathbb{Z}).\n$$",
+          "title": "Dramburg’s Question 6.6 on common bigradings of isomorphic algebras",
+          "value": "A common bigrading decomposes each piece of either grading by its intersections with the pieces of the other. This asks whether an algebra isomorphism can arrange that compatibility when the finite-dimensional degree-zero algebras may be nonsemisimple."
+        },
+        "zh": {
+          "statement": "设 $k$ 为域，$A=\\bigoplus_{i\\in\\mathbb{Z}}A_i$ 和 $B=\\bigoplus_{j\\in\\mathbb{Z}}B_j$ 为局部有限、标准分次的含幺 $k$-代数。设二者的底层 $k$-代数同构。是否存在 $k$-代数同构 $\\psi\\colon A\\to B$，使子空间 $C_{i,j}=\\psi(A_i)\\cap B_j$ 给出 $B$ 的共同 $\\mathbb{Z}^2$ 分次？也就是说，能否选取 $\\psi$ 使下列两个等式都成立？\n\n$$\n\\psi(A_i)=\\bigoplus_{j\\in\\mathbb{Z}} C_{i,j}\\quad (i\\in\\mathbb{Z}),\n\\qquad\nB_j=\\bigoplus_{i\\in\\mathbb{Z}} C_{i,j}\\quad (j\\in\\mathbb{Z}).\n$$",
+          "title": "Dramburg 第 6.6 问：同构代数的共同双分次",
+          "value": "共同双分次要求每套分次的齐次分量都能按它与另一套分次的齐次分量之交分解。第零次代数虽为有限维，却可以非半单。本问考察在这个范围内，能否通过选取代数同构使两个分次相容。"
+        }
+      }
+    }
+  }
 }
