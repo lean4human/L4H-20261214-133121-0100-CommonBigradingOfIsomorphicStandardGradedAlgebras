@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "32c044833906c8f15f597ba4167ec656c27f2cdbd91cc845700185117856e559",
-      "source": {
-        "revision": "8bcdb76c99f4f42c526f5a8446ceba58e763e187",
-        "path": "README.md",
-        "sha256": "6f63dd11ea8f6d05434ff9f3fa720449268595f0e08bdaf371021069010aafdb",
-        "authors": [
-          "Darius Dramburg"
-        ],
-        "locator": "§6, Question 6.6, printed p. 11 (PDF p. 11).",
-        "prior_credit": "Darius Dramburg posed Question 6.6. His Theorem 1.2 gives a diagonal bigrading in the semiconnected case. Dramburg learned Example 6.7 from Isac Hedén. The example uses affine surfaces from Adrien Dubouloz’s Affine surfaces with isomorphic affine-plane cylinders (2019), cited as [3], and gives incompatible gradings when local finiteness and semiconnectedness are dropped."
-      },
       "reading": {
         "en": {
           "statement": "Let $k$ be a field, and let $A=\\bigoplus_{i\\in\\mathbb{Z}}A_i$ and $B=\\bigoplus_{j\\in\\mathbb{Z}}B_j$ be locally finite, standard graded, unital $k$-algebras. Suppose their underlying $k$-algebras are isomorphic. Does there exist a $k$-algebra isomorphism $\\psi\\colon A\\to B$ such that the subspaces $C_{i,j}=\\psi(A_i)\\cap B_j$ give a common $\\mathbb{Z}^2$-grading of $B$? That is, must there be such a $\\psi$ for which both equalities hold?\n\n$$\n\\psi(A_i)=\\bigoplus_{j\\in\\mathbb{Z}} C_{i,j}\\quad (i\\in\\mathbb{Z}),\n\\qquad\nB_j=\\bigoplus_{i\\in\\mathbb{Z}} C_{i,j}\\quad (j\\in\\mathbb{Z}).\n$$",
@@ -35,7 +23,43 @@
           "title": "Dramburg 第 6.6 问：同构代数的共同双分次",
           "value": "共同双分次要求每套分次的齐次分量都能按它与另一套分次的齐次分量之交分解。第零次代数虽为有限维，却可以非半单。本问考察在这个范围内，能否通过选取代数同构使两个分次相容。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "标准生成使负次分量为零，允许零次集中分次。若两套分次都半连通，定理 1.2 允许取对角双分次。例 6.7 的零次分量无限维，超出原问的局部有限域。",
+        "correspondence": {
+          "conclusion": "可选取一个底层 k 代数同构，把 A 的分次传到 B，使两套分次的交空间组成 B 的共同整数双分次，并同时按两个坐标恢复两套分次。",
+          "correspondence": "Lean 用 GradedAlgebra 记录内部直和与分次乘法，用 Algebra.adjoin 和逐次 Module.Finite 写出两类限制。一个存在量化的 AlgEquiv 同时作用于两个交空间和的等式。固定一边的指标，另一套内部直和保证和的独立性。",
+          "definitions": "论文第 1 页引言及定义 1.1 给出共同底域、整数分次、按零次与一次生成和逐次有限维。第 2 页 Remark 2.1 说明标准分次蕴含非负性。README 第 19 行写明两套分次的这些条件及交空间的乘法和单位。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=2",
+          "hypotheses": "任意共同底域上给定的两个含幺 k 代数及其整数分次，两套分次均标准且局部有限，底层 k 代数同构。允许非交换代数、非半单零次分量及任意特征。",
+          "reviewer": "site-review-6uQSyyEG6KxbuZf-Dc_bH-HPKr692bthPY3lyhNuvkI",
+          "scope": "按修订 1 的冻结 README、Target、登记正文、发布请求和 arXiv 第一版核对。英文证据片段锚定冻结 README，中文题面按登记正文与发布请求核对。Lean 结论基于静态数学对应，开放状态锚定第一版。",
+          "source_statement": "Darius Dramburg 的 Isomorphisms of graded semiconnected algebras，arXiv:2609.03288v1，DOI 10.48550/arXiv.2609.03288。原题为第 6 节第 6.6 问，印刷页码与 PDF 页码均为 11。冻结 README 第 5 至 11 行展开原题，第 15 行注明来源。https://arxiv.org/pdf/2609.03288v1#page=11"
+        },
+        "dependencies": "Target 导入 Mathlib.LinearAlgebra.Dimension.Constructions 和 Mathlib.RingTheory.GradedAlgebra.Basic。静态对应依赖内部直和的有限支撑与分解唯一性、线性等价对分量的传递、子模格上确界与有限和的关系，以及域上有限生成等价于有限维。",
+        "domains": "一个任意域、两个含幺且可非交换的该域代数、两套整数索引的子模直和分解。底域与代数载体的 Lean 宇宙层级由三个独立的参数标记。见证是两代数之间的保标量保幺同构。",
+        "evidence": {
+          "audit_sha256": "20dce42c2a3d733c543069fd51978d1fedc96d312ac525f6a7eee6fb3c72c7d7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd3294dbd85c5b349a14fbc3296ef64caa2ab98f6c49edb253fd89b715ab99ae"
+        },
+        "nonvacuity": "相同的通常多项式分次接受恒等同构。交换两个平方为零的变量的零次与一次权重可获得有非零非对角分量的共同双分次，两个零次代数均有限维且非半单。",
+        "preparer": "site-publication-8bcdb76c99f4f42c526f5a8446ceba58e763e187",
+        "reviewer": "site-review-6uQSyyEG6KxbuZf-Dc_bH-HPKr692bthPY3lyhNuvkI",
+        "source_sha256": "6f63dd11ea8f6d05434ff9f3fa720449268595f0e08bdaf371021069010aafdb",
+        "target_digest": "32c044833906c8f15f597ba4167ec656c27f2cdbd91cc845700185117856e559"
+      },
+      "source": {
+        "authors": [
+          "Darius Dramburg"
+        ],
+        "locator": "§6, Question 6.6, printed p. 11 (PDF p. 11).",
+        "path": "README.md",
+        "prior_credit": "Darius Dramburg posed Question 6.6. His Theorem 1.2 gives a diagonal bigrading in the semiconnected case. Dramburg learned Example 6.7 from Isac Hedén. The example uses affine surfaces from Adrien Dubouloz’s Affine surfaces with isomorphic affine-plane cylinders (2019), cited as [3], and gives incompatible gradings when local finiteness and semiconnectedness are dropped.",
+        "revision": "8bcdb76c99f4f42c526f5a8446ceba58e763e187",
+        "sha256": "6f63dd11ea8f6d05434ff9f3fa720449268595f0e08bdaf371021069010aafdb"
+      },
+      "state": "ready",
+      "target_digest": "32c044833906c8f15f597ba4167ec656c27f2cdbd91cc845700185117856e559"
     }
   }
 }

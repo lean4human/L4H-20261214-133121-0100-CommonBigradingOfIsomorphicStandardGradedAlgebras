@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ be a field, and let $A=\\bigoplus_{i\\in\\mathbb{Z}}A_i$ and $B=\\bigoplus_{j\\in\\mathbb{Z}}B_j$ be locally finite, standard graded, unital $k$-algebras.",
+      "id": "base-algebras",
+      "lean_fragment": "  ∀ (k : Type u) (A : Type v) (B : Type w)\n    [Field k] [Ring A] [Ring B] [Algebra k A] [Algebra k B]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $A=\\bigoplus_{i\\in\\mathbb{Z}}A_i$ and $B=\\bigoplus_{j\\in\\mathbb{Z}}B_j$",
+      "id": "integer-gradings",
+      "lean_fragment": "    (g : ℤ → Submodule k A) (h : ℤ → Submodule k B)\n    [GradedAlgebra g] [GradedAlgebra h],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Standard graded means that $A_0\\cup A_1$ generates $A$ as a $k$-algebra and $B_0\\cup B_1$ generates $B$ as a $k$-algebra.",
+      "id": "standard-generation",
+      "lean_fragment": "    Algebra.adjoin k ((g 0 : Set A) ∪ (g 1 : Set A)) = ⊤ →\n    Algebra.adjoin k ((h 0 : Set B) ∪ (h 1 : Set B)) = ⊤ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Local finiteness means that every $A_i$ and every $B_j$ is finite-dimensional over $k$.",
+      "id": "local-finiteness",
+      "lean_fragment": "    (∀ i, Module.Finite k (g i)) →\n    (∀ j, Module.Finite k (h j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose their underlying $k$-algebras are isomorphic. Does there exist a $k$-algebra isomorphism $\\psi\\colon A\\to B$",
+      "id": "underlying-isomorphism",
+      "lean_fragment": "    Nonempty (A ≃ₐ[k] B) →\n    ∃ ψ : A ≃ₐ[k] B,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that the subspaces $C_{i,j}=\\psi(A_i)\\cap B_j$ give a common $\\mathbb{Z}^2$-grading of $B$?",
+      "id": "transported-intersections",
+      "lean_fragment": "      let transported : ℤ → Submodule k B :=\n        fun i => (g i).map ψ.toLinearEquiv.toLinearMap\n      (∀ i : ℤ, (⨆ j : ℤ, transported i ⊓ h j) = transported i) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\psi(A_i)=\\bigoplus_{j\\in\\mathbb{Z}} C_{i,j}\\quad (i\\in\\mathbb{Z}),",
+      "id": "recover-transported",
+      "lean_fragment": "      (∀ i : ℤ, (⨆ j : ℤ, transported i ⊓ h j) = transported i) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_j=\\bigoplus_{i\\in\\mathbb{Z}} C_{i,j}\\quad (j\\in\\mathbb{Z}).",
+      "id": "recover-original",
+      "lean_fragment": "        (∀ j : ℤ, (⨆ i : ℤ, transported i ⊓ h j) = h j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each choice of $\\psi$, the product of two elements of bidegrees $(i,j)$ and $(r,s)$ lies in $C_{i+r,j+s}$. The unit lies in the component of bidegree zero.",
+      "id": "bigrading-laws",
+      "lean_fragment": "    (g : ℤ → Submodule k A) (h : ℤ → Submodule k B)\n    [GradedAlgebra g] [GradedAlgebra h],\n    Algebra.adjoin k ((g 0 : Set A) ∪ (g 1 : Set A)) = ⊤ →\n    Algebra.adjoin k ((h 0 : Set B) ∪ (h 1 : Set B)) = ⊤ →\n    (∀ i, Module.Finite k (g i)) →\n    (∀ j, Module.Finite k (h j)) →\n    Nonempty (A ≃ₐ[k] B) →\n    ∃ ψ : A ≃ₐ[k] B,\n      let transported : ℤ → Submodule k B :=\n        fun i => (g i).map ψ.toLinearEquiv.toLinearMap\n      (∀ i : ℤ, (⨆ j : ℤ, transported i ⊓ h j) = transported i) ∧\n        (∀ j : ℤ, (⨆ i : ℤ, transported i ⊓ h j) = h j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8bcdb76c99f4f42c526f5a8446ceba58e763e187",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean proposition asks whether one algebra isomorphism makes the two gradings compatible. It expresses compatibility by requiring the intersections to recover every homogeneous piece of each grading.",
+      "credit": "Darius Dramburg posed Question 6.6 and proved the graded isomorphism theorem for the semiconnected case. Dramburg learned Example 6.7 from Isac Hedén. The affine surfaces in that example come from Adrien Dubouloz.",
+      "motivation": "Two gradings on isomorphic algebras can cut the same vector space into different homogeneous pieces. A common bigrading would make each piece a direct sum of its intersections with the pieces of the other grading, even for nonsemisimple degree zero algebras.",
+      "statement": "Let $k$ be a field, and let $A=\\bigoplus_{i\\in\\mathbb{Z}}A_i$ and $B=\\bigoplus_{j\\in\\mathbb{Z}}B_j$ be locally finite, standard graded, unital $k$-algebras. Suppose their underlying $k$-algebras are isomorphic. Does there exist a $k$-algebra isomorphism $\\psi\\colon A\\to B$ such that the subspaces $C_{i,j}=\\psi(A_i)\\cap B_j$ give a common $\\mathbb{Z}^2$-grading of $B$? That is, must there be such a $\\psi$ for which both equalities hold?\n\n$$\n\\psi(A_i)=\\bigoplus_{j\\in\\mathbb{Z}} C_{i,j}\\quad (i\\in\\mathbb{Z}),\n\\qquad\nB_j=\\bigoplus_{i\\in\\mathbb{Z}} C_{i,j}\\quad (j\\in\\mathbb{Z}).\n$$",
+      "title": "Dramburg’s Question 6.6 on common bigradings of isomorphic algebras"
+    },
+    "zh": {
+      "contribution": "登记的 Lean 命题询问能否选取一个代数同构使两套分次相容。它要求用交空间恢复两套分次的每个齐次分量。",
+      "credit": "Darius Dramburg 提出第六点六问，并证明了半连通情形的分次同构定理。Dramburg 从 Isac Hedén 得知例六点七，该例使用 Adrien Dubouloz 构造的仿射曲面。",
+      "motivation": "同构代数上的两套分次可以给出不同的齐次分解。即使零次代数允许非半单，共同双分次也会让每个齐次分量成为它与另一套分次各分量之交的直和。",
+      "statement": "设 $k$ 为域，$A=\\bigoplus_{i\\in\\mathbb{Z}}A_i$ 和 $B=\\bigoplus_{j\\in\\mathbb{Z}}B_j$ 为局部有限、标准分次的含幺 $k$-代数。设二者的底层 $k$-代数同构。是否存在 $k$-代数同构 $\\psi\\colon A\\to B$，使子空间 $C_{i,j}=\\psi(A_i)\\cap B_j$ 给出 $B$ 的共同 $\\mathbb{Z}^2$ 分次？也就是说，能否选取 $\\psi$ 使下列两个等式都成立？\n\n$$\n\\psi(A_i)=\\bigoplus_{j\\in\\mathbb{Z}} C_{i,j}\\quad (i\\in\\mathbb{Z}),\n\\qquad\nB_j=\\bigoplus_{i\\in\\mathbb{Z}} C_{i,j}\\quad (j\\in\\mathbb{Z}).\n$$",
+      "title": "Dramburg 第 6.6 问：同构代数的共同双分次"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-133121-0100-CommonBigradingOfIsomorphicStandardGradedAlgebras",
+  "review_scope": {
+    "boundary_cases": "标准生成使负次分量为零，允许零次集中分次。若两套分次都半连通，定理 1.2 允许取对角双分次。例 6.7 的零次分量无限维，超出原问的局部有限域。",
+    "correspondence": {
+      "conclusion": "可选取一个底层 k 代数同构，把 A 的分次传到 B，使两套分次的交空间组成 B 的共同整数双分次，并同时按两个坐标恢复两套分次。",
+      "correspondence": "Lean 用 GradedAlgebra 记录内部直和与分次乘法，用 Algebra.adjoin 和逐次 Module.Finite 写出两类限制。一个存在量化的 AlgEquiv 同时作用于两个交空间和的等式。固定一边的指标，另一套内部直和保证和的独立性。",
+      "definitions": "论文第 1 页引言及定义 1.1 给出共同底域、整数分次、按零次与一次生成和逐次有限维。第 2 页 Remark 2.1 说明标准分次蕴含非负性。README 第 19 行写明两套分次的这些条件及交空间的乘法和单位。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=2",
+      "hypotheses": "任意共同底域上给定的两个含幺 k 代数及其整数分次，两套分次均标准且局部有限，底层 k 代数同构。允许非交换代数、非半单零次分量及任意特征。",
+      "reviewer": "site-review-6uQSyyEG6KxbuZf-Dc_bH-HPKr692bthPY3lyhNuvkI",
+      "scope": "按修订 1 的冻结 README、Target、登记正文、发布请求和 arXiv 第一版核对。英文证据片段锚定冻结 README，中文题面按登记正文与发布请求核对。Lean 结论基于静态数学对应，开放状态锚定第一版。",
+      "source_statement": "Darius Dramburg 的 Isomorphisms of graded semiconnected algebras，arXiv:2609.03288v1，DOI 10.48550/arXiv.2609.03288。原题为第 6 节第 6.6 问，印刷页码与 PDF 页码均为 11。冻结 README 第 5 至 11 行展开原题，第 15 行注明来源。https://arxiv.org/pdf/2609.03288v1#page=11"
+    },
+    "dependencies": "Target 导入 Mathlib.LinearAlgebra.Dimension.Constructions 和 Mathlib.RingTheory.GradedAlgebra.Basic。静态对应依赖内部直和的有限支撑与分解唯一性、线性等价对分量的传递、子模格上确界与有限和的关系，以及域上有限生成等价于有限维。",
+    "domains": "一个任意域、两个含幺且可非交换的该域代数、两套整数索引的子模直和分解。底域与代数载体的 Lean 宇宙层级由三个独立的参数标记。见证是两代数之间的保标量保幺同构。",
+    "nonvacuity": "相同的通常多项式分次接受恒等同构。交换两个平方为零的变量的零次与一次权重可获得有非零非对角分量的共同双分次，两个零次代数均有限维且非半单。",
+    "preparer": "site-publication-8bcdb76c99f4f42c526f5a8446ceba58e763e187",
+    "reviewer": "site-review-6uQSyyEG6KxbuZf-Dc_bH-HPKr692bthPY3lyhNuvkI",
+    "source_sha256": "6f63dd11ea8f6d05434ff9f3fa720449268595f0e08bdaf371021069010aafdb",
+    "target_digest": "32c044833906c8f15f597ba4167ec656c27f2cdbd91cc845700185117856e559"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Darius Dramburg"
+    ],
+    "locator": "§6, Question 6.6, printed p. 11 (PDF p. 11).",
+    "path": "README.md",
+    "prior_credit": "Darius Dramburg posed Question 6.6. His Theorem 1.2 gives a diagonal bigrading in the semiconnected case. Dramburg learned Example 6.7 from Isac Hedén. The example uses affine surfaces from Adrien Dubouloz’s Affine surfaces with isomorphic affine-plane cylinders (2019), cited as [3], and gives incompatible gradings when local finiteness and semiconnectedness are dropped.",
+    "revision": "8bcdb76c99f4f42c526f5a8446ceba58e763e187",
+    "sha256": "6f63dd11ea8f6d05434ff9f3fa720449268595f0e08bdaf371021069010aafdb"
+  },
+  "source_digest": "6f63dd11ea8f6d05434ff9f3fa720449268595f0e08bdaf371021069010aafdb",
+  "sources": {
+    "README.md": {
+      "sha256": "6f63dd11ea8f6d05434ff9f3fa720449268595f0e08bdaf371021069010aafdb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Dimension.Constructions\nimport Mathlib.RingTheory.GradedAlgebra.Basic\n\nuniverse u v w\n\n/-- Dramburg's Question 6.6. The intersections recover each original grading\nas a direct sum, since the other grading is already an internal direct sum. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : Type u) (A : Type v) (B : Type w)\n    [Field k] [Ring A] [Ring B] [Algebra k A] [Algebra k B]\n    (g : ℤ → Submodule k A) (h : ℤ → Submodule k B)\n    [GradedAlgebra g] [GradedAlgebra h],\n    Algebra.adjoin k ((g 0 : Set A) ∪ (g 1 : Set A)) = ⊤ →\n    Algebra.adjoin k ((h 0 : Set B) ∪ (h 1 : Set B)) = ⊤ →\n    (∀ i, Module.Finite k (g i)) →\n    (∀ j, Module.Finite k (h j)) →\n    Nonempty (A ≃ₐ[k] B) →\n    ∃ ψ : A ≃ₐ[k] B,\n      let transported : ℤ → Submodule k B :=\n        fun i => (g i).map ψ.toLinearEquiv.toLinearMap\n      (∀ i : ℤ, (⨆ j : ℤ, transported i ⊓ h j) = transported i) ∧\n        (∀ j : ℤ, (⨆ i : ℤ, transported i ⊓ h j) = h j)\n",
+    "state": "preparing",
+    "target_digest": "32c044833906c8f15f597ba4167ec656c27f2cdbd91cc845700185117856e559"
+  },
+  "target_id": "proposition"
+}
