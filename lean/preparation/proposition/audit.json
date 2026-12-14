@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "任意特征的域都在量词范围内，两个代数也可以具有同一载体。",
+      "clause": "base-algebras",
+      "conclusion": "Lean 和题面在同一类含幺 k 代数对上提出共同双分次问题。",
+      "definitions": "Field 给出域。Ring 给出可非交换的含幺环。Algebra 给出从共同底域进入各环的保幺中心标量作用。",
+      "dependencies": "底层结构使用 Field、Ring 和 Algebra。",
+      "hypotheses": "A 与 B 各自携带同一域上的代数结构。域的特征和代数的交换性均任意。",
+      "nonvacuity": "任意域上的二阶方阵代数可取集中于零次的分次，给出允许的非交换实例。",
+      "quantifiers": "全称量化一个共同底域 k 和两个载体 A、B，以及相应的域、环和 k 代数结构。三个宇宙层级独立。",
+      "scope_and_credit": "README 第 5 行首句与 Target 第 9 至 10 行逐字匹配。共同底域来自论文第 1 页引言。第 10 页的第 6.5 问明写代数闭域，第 11 页的第 6.6 问沿用引言中的域。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=10 https://arxiv.org/pdf/2609.03288v1#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许任意齐次分量为零。第 0 次和第 1 次生成蕴含所有负次分量为零，整数索引保留论文的分次约定。",
+      "clause": "integer-gradings",
+      "conclusion": "g i 和 h j 分别表示给定的 A_i 和 B_j，并为后续交空间的直和性提供独立性。",
+      "definitions": "GradedAlgebra 使各族成为内部直和分解并提供分次乘法及零次单位。内部直和意味着每个元素恰有一个有限支撑的齐次分解。",
+      "dependencies": "使用 Mathlib 的 GradedAlgebra 与内部直和分解。",
+      "hypotheses": "两套分次均预先给定，各自有完整分解与乘法分次律。",
+      "nonvacuity": "多项式代数 k[t] 按 t 的次数分次时，有非零的正次分量及零负次分量。",
+      "quantifiers": "全称量化 A、B 各自的整数索引子模族及相应的分次结构。",
+      "scope_and_credit": "README 第 5 行的整数直和子串与 Target 第 11 至 12 行逐字匹配。论文第 1 页引言及定义 1.1 采用整数分次，第 2 页 Remark 2.1 说明标准分次的非负性。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "代数集中于零次时，零次分量已生成全代数，一次分量可以为零。",
+      "clause": "standard-generation",
+      "conclusion": "两个 adjoin 前提对应定义 1.1 第 2 项。非负次分量的代数和含标量且对乘法封闭，又含两类生成元，故它等于整个代数。内部直和的唯一性随即迫使负次分量为零。",
+      "definitions": "Algebra.adjoin 取含所给并集的最小 k 子代数。等于顶元表示它是整个代数。",
+      "dependencies": "使用 Algebra.adjoin、子代数顶元、分次乘法及内部直和的唯一性。",
+      "hypotheses": "A 的零次与一次分量生成 A，B 的零次与一次分量生成 B。每个生成条件均允许有限维的非半单零次代数。",
+      "nonvacuity": "令 ε 的平方为零、次数为零，并在所得对偶数代数上添一个一次多项式变量。零次含非零幂零根基，零次与一次仍生成全代数。",
+      "quantifiers": "在两套给定分次上分别施加标准生成条件。",
+      "scope_and_credit": "README 第 19 行的标准分次句与 Target 第 13 至 14 行逐字匹配。第 1 页定义 1.1 分列标准分次与半连通，第 2 页 Remark 2.1 推出非负性。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零分量具有零维。任一套分次的零次分量无限维即超出前提。",
+      "clause": "local-finiteness",
+      "conclusion": "逐次有限维完整对应定义 1.1 第 3 项，并允许整个代数具有无限维数。",
+      "definitions": "域上的模由有限集生成，当且仅当相应向量空间有限维。每个分量的子模类型使用继承的标量作用。",
+      "dependencies": "使用 Module.Finite 在域上线性有限生成与有限维的等价。",
+      "hypotheses": "两套分次的每个齐次片均有限维，尤其包括各自的零次分量。",
+      "nonvacuity": "通常分次的 k[t] 在每个非负次数的分量为一维，而所有次数的直和是无限维的。",
+      "quantifiers": "对每个整数 i 及每个整数 j 分别要求 Module.Finite。",
+      "scope_and_credit": "README 第 19 行的局部有限句与 Target 第 15 至 16 行逐字匹配。论文例 6.7 的两个坐标环都是曲面的坐标环，作为零次分量均无限维。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若底层同构类型为空，蕴含式前件不成立。所有前件成立时，仍须给出满足兼容性的见证。",
+      "clause": "underlying-isomorphism",
+      "conclusion": "原问和 Lean 都要求同一个 ψ 同时实现两套分量的恢复。",
+      "definitions": "Nonempty 表达某个同构存在。AlgEquiv 保持 k 代数结构，并提供可逆的 k 线性映射。",
+      "dependencies": "使用 Nonempty、AlgEquiv 和存在量词的作用域。",
+      "hypotheses": "输入只需存在底层同构。ψ 可以按两个给定分次选取。",
+      "nonvacuity": "在具有相同通常分次的 k[t] 上，恒等同构可作见证，而把 t 送到 t 加一的同构传递出直线 k(t 加一)。这条直线与原分次的每条齐次直线之交都是零，所以该同构无法恢复传递后的第一次分量。",
+      "quantifiers": "先假设底层 k 代数同构类型非空，再存在量化一个作为结论见证的 ψ。后续两个全称等式均在这个存在量词内。",
+      "scope_and_credit": "README 第 5 行的两个相邻句段与 Target 第 17 至 18 行逐字匹配。对应第 6.6 问先假设同构，再询问能否选取兼容同构的结构。https://arxiv.org/pdf/2609.03288v1#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任一相交分量为零时，交空间为零。标准生成因而使任一坐标为负的交空间为零。",
+      "clause": "transported-intersections",
+      "conclusion": "交空间由原分次和所选同构确定。若先给出一个诱导这两套分次的内部双分次，则每个交空间恰是它的对应双齐次分量，因为两套边缘分解都取自同一个唯一的双齐次分解。",
+      "definitions": "Submodule.map 沿 ψ 的底层 k 线性映射取像。子模格的下确界 ⊓ 是交，所以 transported i ⊓ h j 正是 C_{i,j}。",
+      "dependencies": "使用 AlgEquiv 的线性等价、Submodule.map、子模的交和内部直和的唯一性。",
+      "hypotheses": "ψ 的线性双射把 A 的内部直和传到 B，并由其乘法性传递分次乘法。",
+      "nonvacuity": "在 k[x,y] 除以 x² 和 y² 生成的理想所得的代数上，一套分次取 x 为一次、y 为零次，另一套反过来。恒等同构下 x 与 y 分别属于双次数 (1,0) 与 (0,1)，两套零次代数均有限维且非半单。",
+      "quantifiers": "在一个见证 ψ 下，任取两个整数 i、j 定义相应交空间。",
+      "scope_and_credit": "README 第 5 行中关于交空间的子句与 Target 第 19 至 21 行逐字匹配。第 6.6 问在 B 上传递 A 的分次，例 6.7 的论证也从共同双分次导出边缘分量的交空间分解。https://arxiv.org/pdf/2609.03288v1#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ψ(A_i) 为零时，各项都为零，等式自动成立。非零分量里的每个元素仍只需有限多个 j。",
+      "clause": "recover-transported",
+      "conclusion": "任意有限关系可逐个取 B 的 j 次投影，各交空间项都为零，因此该和为直和。上确界等式恰要求这一直和覆盖 ψ(A_i)。",
+      "definitions": "子模格上确界是各子模的代数和，其元素由各分量的有限和组成。",
+      "dependencies": "使用 h 的内部直和与齐次投影、交空间及子模上确界。",
+      "hypotheses": "对固定 i，各 C_{i,j} 依 j 分别处在 B 原分次的独立分量 B_j 内。",
+      "nonvacuity": "取同一分次与恒等同构，固定 i 时仅 j 等于 i 的交空间可能非零，且它等于 ψ(A_i)。",
+      "quantifiers": "固定同一个 ψ 后，等式对每个整数 i 成立，沿全部整数 j 取和。",
+      "scope_and_credit": "README 第 8 行与 Target 第 21 行逐字匹配。此式展开论文第 6.6 问中传递至 B 上的边缘分次。https://arxiv.org/pdf/2609.03288v1#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B_j 为零时各项皆零。零次分量的分解也属于此全称量词的范围。",
+      "clause": "recover-original",
+      "conclusion": "对这些项的有限关系应用 ψ 的逆，再取 A 的各次投影，即知每项为零。因此该和为直和，上确界等式恰要求这一直和覆盖 B_j。",
+      "definitions": "各项为传递分量与固定 B_j 的交。合取把两套覆盖等式置于同一见证下。",
+      "dependencies": "使用 ψ 的线性逆、g 的内部直和与齐次投影、交空间及子模上确界。",
+      "hypotheses": "对固定 j，各 C_{i,j} 依 i 分别处在传递分次的独立分量 ψ(A_i) 内。",
+      "nonvacuity": "在取 x、y 平方为零并交换其零次与一次的示例中，B 的零次片由 1 和 x 张成，分别位于 C_{0,0} 和 C_{1,0}。",
+      "quantifiers": "对每个整数 j 沿全部整数 i 取和，此式与上一式使用同一个 ψ。",
+      "scope_and_credit": "README 第 10 行与 Target 第 22 行逐字匹配。此式展开论文第 6.6 问中 B 原有的边缘分次。https://arxiv.org/pdf/2609.03288v1#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "乘积为零时仍在指定分量中。半连通特例下，分次同构使非对角交空间均为零。",
+      "clause": "bigrading-laws",
+      "conclusion": "对有限关系先按 i 分组，传递分次的直和性令每组和为零，再由 B 原分次的直和性令每个 (i,j) 项为零。覆盖与此独立性给出 B 的内部双直和，两边缘按两式恢复。对 x ∈ C_{i,j} 与 y ∈ C_{r,s}，乘法使 xy 同时在 ψ(A_{i+r}) 与 B_{j+s} 中，因而落在 C_{i+r,j+s}。两套零次分量均含 1，所以交也含 1。",
+      "definitions": "沿 i 先使用传递分次，再沿 j 分解其每个分量，得到有限支撑的二重齐次表达式。",
+      "dependencies": "Target 第 12 行的 GradedAlgebra 提供两套乘法和单位律，第 19 至 22 行给出传递及边缘等式。内部直和性连同这两处足以推出双分次。",
+      "hypotheses": "使用两套 GradedAlgebra 的单位和乘法分次律、ψ 的保幺乘法性，以及 Target 的边缘恢复等式。",
+      "nonvacuity": "在 x 与 y 各自平方为零的上述代数中，非零乘积 xy 的双次数为 (1,1)。",
+      "quantifiers": "对选定 ψ，取任意两对整数和对应交空间中的任意两个元素。单位元的陈述取双次数 (0,0)。",
+      "scope_and_credit": "README 第 19 行末两句与 Target 第 11 至 22 行逐字匹配。该段以两个边缘等式和两套分次结构复原第 6.6 问的共同双分次。定理 1.2 的分次同构给出对角特例。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=11",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd3294dbd85c5b349a14fbc3296ef64caa2ab98f6c49edb253fd89b715ab99ae",
+  "repository": "lean4human/L4H-20261214-133121-0100-CommonBigradingOfIsomorphicStandardGradedAlgebras",
+  "reviewer_operation": "site-review-6uQSyyEG6KxbuZf-Dc_bH-HPKr692bthPY3lyhNuvkI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "评审坐标为 L4H-20261214-133121-0100-CommonBigradingOfIsomorphicStandardGradedAlgebras 的登记修订 1，来源提交 8bcdb76c99f4f42c526f5a8446ceba58e763e187。冻结 README 的标题、完整陈述、出处与假设均与登记正文及纯文字修订后的发布请求逐字一致。登记正文与发布请求的中英文字段及四条文献一致。冻结 Target 的原始 UTF-8 字节含末尾换行，与登记和发布请求解码出的 Lean 文本、原实施件及归功修订件一致。其 SHA-256 为 32c044833906c8f15f597ba4167ec656c27f2cdbd91cc845700185117856e559，与固定评审坐标相符。发布请求的 SHA-256 为 17ce4053c4caec73acd4d2a83e25ccd49d38350520a8eb3bdc1cf889b25fed57。\n\n论文 PDF 共 12 页，SHA-256 为 f1dff9a9f6decb301ce097bd319c2085f553e5e92f7dddafff63e772db41816e，同既有原文记录一致。第 11 页第 6.6 问按原词序和标点转写，合并断行并用 Unicode 表示数学字形。“Question 6.6. Let A• and B• be locally finite and standard graded. If A ≃ B, does there exist an isomorphism ψ : A → B such that the induced grading B = ⨁_{i≥0} ψ(Aᵢ) and B• form a ℤ²-grading?” 第 1 页引言固定共同底域和整数分次，定义 1.1 分别给出标准、局部有限与半连通。第 2 页的 Remark 2.1 说明标准分次是非负分次。因为生成元全在零次与一次，非负次分量之和包含所有生成元。两套整数分次的负次部分因而为零，原句的非负直和与冻结题面、Target 的整数索引一致。第 10 页第 6.5 问的代数闭条件用于其 Gabriel 箭图问题。第一版的 arXiv 页首日期为 2026 年 9 月 3 日，与 open-as-of 字段一致。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=2 https://arxiv.org/pdf/2609.03288v1#page=10 https://arxiv.org/pdf/2609.03288v1#page=11\n\n论文首页的唯一署名是 Darius Dramburg，README 第 15 行、登记 authors 及首条引文的 origin.proposers 均对应他。第二条引文指向其定理 1.2。增加半连通条件后，该定理的分次同构给出对角双分次。论文前言另将连通情形的先前定理归于 Jason Bell 与 James Zhang，并将路径代数版本归于 Jason Gaddis。第三条引文所指的例 6.7 前文和致谢均说明 Dramburg 从 Isac Hedén 得知此例，登记的引文和 priorCredit 已载明。第四条引文对应第 12 页文献 [3] 的 Adrien Dubouloz，2019 年，卷 59 第 1 期，第 181 至 193 页，DOI 10.1215/21562261-2018-0005。登记书目用 affine-plane cylinders 纯文字转写出版题名中的 A²-cylinders，作者、论证所用构造和文献坐标吻合。例 6.7 的零次分量是复仿射曲面的无限维坐标环，故它只说明放宽局部有限条件后可能失去相容性。给定材料把第 6.6 问记为第一版的开放问题。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=11 https://arxiv.org/pdf/2609.03288v1#page=12 https://doi.org/10.1215/21562261-2018-0005\n\n标准生成与局部有限分别施加于两套原分次。先假设底层同构存在，再选取同一个见证 ψ。任一固定边缘的交空间族继承另一套分次的独立性，所以子模上确界等式同时给出直和与覆盖。两个等式连同已有分次的乘法及单位律等价于论文所要求的共同双分次。以下按原题逐项给出见证片段及数学依据。\n\n格式按 Daugherty 猜想 6.2 的已接纳管理评审请求核对。其提交响应和评审披露回执均为 HTTP 200，披露记录的评审结果为 accepted。此件沿用其冻结坐标、双语 reading、review_scope、逐条原样证据及对应 audit。阅读栏每种语言仅含三项纯文字。核对方式为本地严格 JSON、逐字片段、文件摘要与静态数学审读。",
+  "source_digest": "6f63dd11ea8f6d05434ff9f3fa720449268595f0e08bdaf371021069010aafdb",
+  "target_id": "proposition"
+}
